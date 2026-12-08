@@ -1,0 +1,75 @@
+seed: 42
+mask:
+  # Maximum grayscale distance to a stencil value for JPEG decoding.
+  jpeg_tolerance: 2
+  # Odd window width for the categorical majority filter. One disables it.
+  mode_window: 3
+  # Minimum label area in its CAD frame and after projection.
+  min_area: 24
+alignment:
+  # Downsample long sides for registration. Reports use native real pixels.
+  max_side: 720
+  # Distances are measured in registration pixels.
+  edge_tolerance: 5
+  box_nonblack: 9
+  identity_min: 0.78
+  accept_min: 0.54
+  ecc_iterations: 65
+  ecc_epsilon: 0.0001
+  grabcut_iterations: 2
+  silhouette_seed_margin: 14
+  orb_features: 1600
+  feature_ratio: 0.75
+  ransac_px: 4
+  min_inliers: 8
+  # Projected CAD foreground area as a fraction of the source.
+  min_area_ratio: 0.45
+  max_area_ratio: 2.1
+  # Fraction of a projected part required to remain in frame.
+  min_retained: 0.7
+  canny_low: 35
+  canny_high: 95
+evidence:
+  erosion: 1
+  ring_inner: 3
+  ring_outer: 14
+  min_ring_pixels: 20
+  # When all nearby pixels are labeled, use only the dominant larger supporting surface.
+  supporting_area_ratio: 4.0
+  search_px: 12
+  search_step: 3
+  # Large surfaces use the global transform to bound CPU cost.
+  search_max_area: 25000
+  shift_penalty: 0.12
+  outline_tolerance: 3
+  # Projected mask circularity at which a circle fit is attempted.
+  circle_circularity: 0.70
+  highlight_l: 240
+  texture_scale: 1.2
+  color_scale: 35.0
+  reference_noise: 12
+  reference_full_change: 0.40
+  reference_min_alignment: 0.75
+  reference_max_shift: 8
+  # Minimum reference edges for a local structure comparison.
+  reference_min_edge_pixels: 12
+  # A run is deemed edited for sanity checking at this core changed fraction.
+  edited_fraction: 0.2
+decision:
+  # Provisional defaults. Fit on a labeled calibration split before evaluating.
+  weights:
+    texture: 0.30
+    color: 0.22
+    shape: 0.48
+    reference: 2.00
+  low: 0.32
+  high: 0.51
+  reference_absent_max: 0.20
+  reference_present_min: 0.92
+  # A changed part needs structural loss before it is marked absent.
+  reference_structure_absent_max: 0.45
+  reference_structure_present_min: 0.72
+  low_alignment_abstain: true
+visual:
+  # Long side of each review panel in pixels.
+  max_side: 1080
